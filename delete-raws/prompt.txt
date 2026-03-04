@@ -1,0 +1,21 @@
+I want to build a script that deletes RAW image files in one directory based on the presence or absence of corresponding JPG files in another directory.
+																				
+Before writing any code, let's plan this together. Please explore the requirements with me by asking clarifying questions one group at a time, then propose a design for my
+approval before writing anything.
+
+Core behavior:
+- Given a --raws-dir and a --jpgs-dir, find all RAW files in the raws directory whose corresponding JPG (same base filename) does not exist in the jpgs directory, and delete
+them.
+- By default, run as a dry run — print what would be deleted without doing anything.
+- Only perform actual deletions when --apply is passed.
+
+Things to plan before writing:
+- What RAW formats to support (e.g. .cr2, .cr3, .nef, .arw, .dng, .raf — confirm with me)
+- Whether the JPG match should be case-insensitive on the extension
+- Whether to match by base name only, or also consider subdirectory structure
+- What the output format should look like (summary count, per-file listing, etc.)
+- Whether to add a --verbose / --quiet flag
+- Language and runtime (e.g. Python, bash, Node — ask me)
+- Error handling: missing directories, permission errors, etc.
+
+Start by asking me the clarifying questions you need, then propose the full design before touching any code.
